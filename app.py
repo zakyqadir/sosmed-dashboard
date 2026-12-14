@@ -60,6 +60,8 @@ def secret_key() -> bytes:
 
 load_env()
 BASE = (os.environ.get("APP_BASE") or "").rstrip("/")
+PORTAL_CHANGE = os.environ.get(
+    "PORTAL_CHANGE_URL", "https://control.mataharijakarta.cloud/change-password")
 HOST = os.environ.get("SD_HOST", "127.0.0.1")
 PORT = int(os.environ.get("SD_PORT", "8097"))
 DB_FILE = os.environ.get("SD_DB") or str(Path(os.environ.get("SD_SOSMED_DIR", r"C:\Users\zakyq\Documents\Default Project\sosmedtracker")) / "tracker.db")
@@ -659,6 +661,9 @@ class Handler(BaseHTTPRequestHandler):
             return self._html(503, page_login(f"Master data tidak terjangkau: {exc}", self._theme()))
         if not user:
             return self._html(429 if "Terlalu banyak" in err else 401, page_login(err, self._theme()))
+        if (form.get("pin") or [""])[0] in ("1234",):
+            # FEAT-AUTH-SHA256: PIN default wajib diganti lewat Portal Hub
+            return self._redirect(PORTAL_CHANGE)
         return self._redirect(f"{BASE}/", self._cookie(sign_session(user)))
 
     def log_message(self, fmt: str, *args) -> None:
