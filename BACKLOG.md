@@ -27,3 +27,5 @@ Login: SSO portal (`/sosmed/sso`) + fallback NIK/PIN. Tema ikut cookie `ph_theme
 - SSO `/sosmed/sso` → 303 + `sd_session`; dashboard tampil tanpa login (screenshot
   `Documents/hub-sosmed-native.png`).
 - KPI dibandingkan dengan angka app asli (12 / 56.249 / 4.410) → **cocok**.
+
+| FEAT-004 | SSO kuki bersama: bootstrap /login + terbit login/cp/sso + sapu logout (mds_sso.py). | Done (18 Des 2026) | e2e 8197 PASS |
